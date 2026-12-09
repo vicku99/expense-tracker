@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="balance" aria-live="polite">
+      <p class="balance-label">Balance</p>
+      <p class="balance-amount" id="balance">₹0.00</p>
+      <p class="warning" id="warning" hidden>Your expenses are greater than your income.</p>
+      <dl class="totals">
+        <div><dt>Income</dt><dd id="income" class="in">₹0.00</dd></div>
+        <div><dt>Expenses</dt><dd id="expenses" class="out">₹0.00</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel add">
+      <h2>Add transaction</h2>
+      <form id="form" novalidate>
+        <div class="toggle" role="radiogroup" aria-label="Transaction type">
+          <input type="radio" name="type" id="t-expense" value="Expense" checked>
+          <label for="t-expense">Expense</label>
+          <input type="radio" name="type" id="t-income" value="Income">
+          <label for="t-income">Income</label>
+        </div>
+
+        <label class="field">Category
+          <input name="category" type="text" maxlength="50" placeholder="Food, Travel, Salary" required>
+          <span class="err" data-for="category"></span>
+        </label>
+
+        <label class="field">Amount (₹)
+          <input name="amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="250" required>
+          <span class="err" data-for="amount"></span>
+        </label>
+
+        <label class="field">Description <small>(optional)</small>
+          <input name="description" type="text" maxlength="200" placeholder="Lunch with team">
+          <span class="err" data-for="description"></span>
+        </label>
+
+        <button type="submit" class="primary" id="submit">Save transaction</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel breakdown">
+      <h2>Where the money went</h2>
+      <ul id="categories" class="bars"></ul>
+      <p class="empty" id="categories-empty">Add an expense to see a breakdown by category.</p>
+    </section>
+
+    <section class="panel history">
+      <h2>All transactions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th><th>Type</th><th>Category</th>
+              <th class="num">Amount</th><th>Description</th><th><span class="sr">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="rows-empty">No transactions yet. Add your first income or expense.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
